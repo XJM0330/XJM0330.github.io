@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["M4N9V6983R.com.rotime.tracker"],
+        "components": [{ "/": "/ro/*", "comment": "ROtime RO tags" }]
+      }
+    ]
+  }
+}

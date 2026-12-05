@@ -1,9 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ROtime</title>
-<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;color:#111}h1{font-size:28px}p{color:#555;line-height:1.5}</style>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:520px;margin:12vh auto;padding:0 20px;color:#111;background:#fff}
+h1{font-size:28px;margin-bottom:4px}p{color:#555;line-height:1.5}
+a.btn{display:block;text-align:center;background:#1D4ED8;color:#fff;text-decoration:none;font-size:20px;font-weight:600;padding:18px;border-radius:14px;margin:24px 0}
+</style>
 </head><body>
-<h1>ROtime</h1>
-<p>This is an ROtime repair order tag. Tap it with the ROtime app installed to clock in or out.</p>
+<h1 id="title">ROtime</h1>
+<p id="msg">This is an ROtime repair order tag. Tap it with the ROtime app installed to clock in or out.</p>
+<a class="btn" id="open" href="rotime://" style="display:none">Open ROtime</a>
 <p>Don't have the app? Ask your shop admin for a TestFlight invite.</p>
+<script>
+// Tag links look like /ro/<RO number>. If the phone didn't hand the link to the app,
+// send it there with the app's own link (rotime://ro/<RO>), which clocks in or out.
+var m = location.pathname.match(/^\/ro\/(.+?)\/?$/);
+if (m) {
+  var ro = decodeURIComponent(m[1]);
+  var link = 'rotime://ro/' + encodeURIComponent(ro);
+  document.getElementById('title').textContent = 'RO ' + ro;
+  document.getElementById('msg').textContent = 'Opening ROtime to clock in or out…';
+  var btn = document.getElementById('open');
+  btn.href = link;
+  btn.textContent = 'Open ROtime for RO ' + ro;
+  btn.style.display = 'block';
+  location.href = link;
+}
+</script>
 </body></html>
