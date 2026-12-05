@@ -18,11 +18,12 @@ var m = location.pathname.match(/^\/ro\/(.+?)\/?$/);
 if (m) {
   var ro = decodeURIComponent(m[1]);
   var link = 'rotime://ro/' + encodeURIComponent(ro);
-  document.getElementById('title').textContent = 'RO ' + ro;
-  document.getElementById('msg').textContent = 'Opening ROtime to clock in or out…';
+  var out = ro.toLowerCase() === '~out';
+  document.getElementById('title').textContent = out ? 'Clock out' : 'RO ' + ro;
+  document.getElementById('msg').textContent = out ? 'Opening ROtime to clock you out…' : 'Opening ROtime to clock in or out…';
   var btn = document.getElementById('open');
   btn.href = link;
-  btn.textContent = 'Open ROtime for RO ' + ro;
+  btn.textContent = out ? 'Open ROtime to clock out' : 'Open ROtime for RO ' + ro;
   btn.style.display = 'block';
   location.href = link;
 }
